@@ -105,33 +105,6 @@ Jika ingin menghentikan semua container:
 docker compose down
 ```
 
-## Memindahkan Folder Project
-
-Sebelum memindahkan folder project ke lokasi lain, hentikan container terlebih dahulu:
-
-```powershell
-docker compose down
-```
-
-Setelah itu pindahkan folder `Cafeture` melalui File Explorer, lalu masuk ke lokasi baru lewat terminal.
-
-Contoh jika dipindahkan ke `D:\Projects\Cafeture`:
-
-```powershell
-cd "D:\Projects\Cafeture"
-docker compose up
-```
-
-Jika lokasi folder berubah, pastikan setiap command dijalankan dari folder `Cafeture` yang baru.
-
-## Reset Database
-
-Gunakan perintah ini jika ingin menghapus data transaksi dan mengisi ulang data awal:
-
-```powershell
-docker compose run --rm web ruby bin/rails db:drop db:create db:migrate db:seed
-```
-
 ## Struktur Teknologi
 
 - Ruby on Rails 8
