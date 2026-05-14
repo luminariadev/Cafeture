@@ -1,0 +1,38 @@
+<%= form_with model: product, class: "bento-panel max-w-xl space-y-4 p-5" do |form| %>
+  <% if product.errors.any? %>
+    <div class="rounded-md bg-red-50 px-4 py-3 text-sm text-red-800">
+      <%= product.errors.full_messages.to_sentence %>
+    </div>
+  <% end %>
+
+  <div>
+    <%= form.label :name, class: "field-label" %>
+    <%= form.text_field :name, class: "field-input" %>
+  </div>
+
+  <div>
+    <%= form.label :category_id, "Category", class: "field-label" %>
+    <%= form.collection_select :category_id, Category.order(:name), :id, :name, {}, class: "field-input" %>
+  </div>
+
+  <div class="grid gap-4 sm:grid-cols-2">
+    <div>
+      <%= form.label :price, class: "field-label" %>
+      <%= form.number_field :price, min: 0, step: 1000, class: "field-input" %>
+    </div>
+    <div>
+      <%= form.label :stock, class: "field-label" %>
+      <%= form.number_field :stock, min: 0, class: "field-input" %>
+    </div>
+  </div>
+
+  <div>
+    <%= form.label :image, class: "field-label" %>
+    <%= form.file_field :image, class: "field-input" %>
+  </div>
+
+  <div class="flex gap-2">
+    <%= form.submit class: "btn-primary" %>
+    <%= link_to "Cancel", products_path, class: "btn-secondary" %>
+  </div>
+<% end %>

@@ -1,0 +1,50 @@
+<div class="mb-6">
+  <h1 class="text-2xl font-bold text-slate-950">POS</h1>
+  <p class="mt-1 text-sm text-slate-500">Pilih produk, atur quantity, lalu checkout.</p>
+</div>
+
+<%= form_with model: @transaction, url: transactions_path, data: { pos_form: true }, class: "grid gap-6 xl:grid-cols-[1fr_360px]" do |form| %>
+  <section class="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
+    <% @products.each_with_index do |product, index| %>
+      <div class="bento-card overflow-hidden" data-pos-row data-price="<%= product.price.to_i %>">
+        <%= hidden_field_tag "transaction[items][#{index}][product_id]", product.id %>
+        <div class="relative h-36 bg-slate-100">
+          <%= image_tag product_image_source(product), alt: product.name, class: "h-full w-full object-cover" %>
+          <span class="absolute right-3 top-3 rounded-full bg-white/90 px-2 py-1 text-xs font-semibold text-slate-700 shadow-sm"><%= product.stock %> stok</span>
+          <% if product.low_stock? %>
+            <span class="absolute left-3 top-3 rounded-full bg-amber-100 px-2 py-1 text-xs font-semibold text-amber-800 shadow-sm">Low</span>
+          <% end %>
+        </div>
+        <div class="p-4">
+          <div class="min-h-16">
+            <p class="font-semibold text-slate-950"><%= product.name %></p>
+            <p class="text-sm text-slate-500"><%= product.category.name %></p>
+          </div>
+          <p class="mt-2 text-lg font-bold text-emerald-800"><%= rupiah(product.price) %></p>
+          <div class="mt-4 grid grid-cols-[44px_1fr_44px] items-center gap-2">
+            <button type="button" class="btn-icon" data-pos-step="-1" aria-label="Kurangi <%= product.name %>">-</button>
+            <%= number_field_tag "transaction[items][#{index}][quantity]", 0, min: 0, max: product.stock, class: "field-input mt-0 text-center", data: { pos_quantity: true } %>
+            <button type="button" class="btn-icon" data-pos-step="1" aria-label="Tambah <%= product.name %>">+</button>
+          </div>
+          <div class="mt-4 flex items-center justify-between rounded-md bg-slate-50 px-3 py-2">
+            <span class="text-xs font-medium text-slate-500">Subtotal</span>
+            <span class="text-sm font-bold text-slate-900" data-pos-line-total>Rp 0</span>
+          </div>
+        </div>
+      </div>
+    <% end %>
+  </section>
+
+  <aside class="bento-card sticky top-6 h-fit p-5">
+    <h2 class="text-lg font-semibold text-slate-950">Checkout</h2>
+    <div class="mt-4">
+      <%= form.label :payment_method, class: "field-label" %>
+      <%= form.select :payment_method, Transaction.payment_methods.keys.map { |method| [method.upcase, method] }, {}, class: "field-input" %>
+    </div>
+    <div class="mt-6 flex items-center justify-between border-t border-slate-200 pt-4">
+      <span class="text-sm font-medium text-slate-500">Total</span>
+      <span class="text-2xl font-bold text-slate-950" data-pos-total>Rp 0</span>
+    </div>
+    <%= form.submit "Checkout", class: "btn-primary mt-6 w-full" %>
+  </aside>
+<% end %>

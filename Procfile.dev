@@ -1,0 +1,2 @@
+web: ruby bin/rails server -b 0.0.0.0
+css: ruby bin/rails tailwindcss:watch

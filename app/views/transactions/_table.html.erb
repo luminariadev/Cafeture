@@ -1,0 +1,26 @@
+<table class="min-w-full divide-y divide-slate-200 text-sm">
+  <thead class="bg-slate-50">
+    <tr>
+      <th class="px-4 py-3 text-left font-semibold text-slate-600">Date</th>
+      <th class="px-4 py-3 text-left font-semibold text-slate-600">Cashier</th>
+      <th class="px-4 py-3 text-left font-semibold text-slate-600">Payment</th>
+      <th class="px-4 py-3 text-right font-semibold text-slate-600">Total</th>
+    </tr>
+  </thead>
+  <tbody class="divide-y divide-slate-100">
+    <% transactions.each do |transaction| %>
+      <tr class="hover:bg-slate-50">
+        <td class="px-4 py-3"><%= link_to l(transaction.transaction_date, format: :short), transaction_path(transaction), class: "font-medium text-emerald-700" %></td>
+        <td class="px-4 py-3 text-slate-600"><%= transaction.user&.name || "Deleted user" %></td>
+        <td class="px-4 py-3 text-slate-600"><%= transaction.payment_method.upcase %></td>
+        <td class="px-4 py-3 text-right font-semibold text-slate-950"><%= rupiah(transaction.total_price) %></td>
+      </tr>
+    <% end %>
+    <% if transactions.empty? %>
+      <tr>
+        <td colspan="4" class="px-4 py-6 text-center text-slate-500">Belum ada transaksi.</td>
+      </tr>
+    <% end %>
+  </tbody>
+</table>
+

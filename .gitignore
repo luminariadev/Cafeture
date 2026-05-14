@@ -1,0 +1,14 @@
+/.bundle
+/.env*
+!/env.example
+/log/*
+/tmp/*
+!/log/.keep
+!/tmp/.keep
+/storage/*
+!/storage/.keep
+/node_modules
+/public/assets
+/public/packs
+/coverage
+

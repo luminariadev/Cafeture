@@ -1,0 +1,40 @@
+<div class="mb-6 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+  <div>
+    <h1 class="text-2xl font-bold text-slate-950"><%= @product.name %></h1>
+    <p class="mt-1 text-sm text-slate-500"><%= @product.category.name %></p>
+  </div>
+  <div class="flex gap-2">
+    <%= link_to "Back", products_path, class: "btn-secondary" %>
+    <% if current_user.admin? %>
+      <%= link_to "Edit", edit_product_path(@product), class: "btn-primary" %>
+    <% end %>
+  </div>
+</div>
+
+<div class="bento-card max-w-xl overflow-hidden">
+  <%= image_tag product_image_source(@product), alt: @product.name, class: "h-64 w-full object-cover" %>
+  <div class="p-5">
+    <dl class="grid gap-4 sm:grid-cols-2">
+      <div>
+        <dt class="text-sm text-slate-500">Price</dt>
+        <dd class="font-semibold text-slate-950"><%= rupiah(@product.price) %></dd>
+      </div>
+      <div>
+        <dt class="text-sm text-slate-500">Stock</dt>
+        <dd class="font-semibold text-slate-950"><%= @product.stock %></dd>
+      </div>
+    </dl>
+    <% if current_user.admin? %>
+      <%= form_with model: @product, class: "mt-5 grid gap-3 border-t border-slate-200 pt-5 sm:grid-cols-[1fr_auto]" do |form| %>
+        <%= hidden_field_tag :return_to, product_path(@product) %>
+        <div>
+          <%= form.label :stock, "Update stock", class: "field-label" %>
+          <%= form.number_field :stock, min: 0, class: "field-input" %>
+        </div>
+        <div class="flex items-end">
+          <%= form.submit "Save stock", class: "btn-primary w-full" %>
+        </div>
+      <% end %>
+    <% end %>
+  </div>
+</div>

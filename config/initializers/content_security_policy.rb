@@ -1,0 +1,10 @@
+Rails.application.configure do
+  config.content_security_policy do |policy|
+    policy.default_src :self
+    policy.font_src :self, :https, :data
+    policy.img_src :self, :https, :data, :blob
+    policy.object_src :none
+    policy.script_src :self, :unsafe_inline
+    policy.style_src :self, :unsafe_inline
+  end
+end

@@ -1,0 +1,24 @@
+<div class="mb-6">
+  <h1 class="text-2xl font-bold text-slate-950">Reports</h1>
+  <p class="mt-1 text-sm text-slate-500">Statistik sederhana untuk admin.</p>
+</div>
+
+<div class="grid gap-4 sm:grid-cols-2">
+  <%= render "shared/stat_card", label: "Pendapatan hari ini", value: rupiah(@today_revenue) %>
+  <%= render "shared/stat_card", label: "Pendapatan bulan ini", value: rupiah(@monthly_revenue) %>
+</div>
+
+<section class="mt-8 max-w-xl">
+  <h2 class="mb-3 text-lg font-semibold text-slate-950">Best sellers</h2>
+  <div class="bento-panel divide-y divide-slate-200 overflow-hidden">
+    <% @best_sellers.each do |name, quantity| %>
+      <div class="flex items-center justify-between px-4 py-3">
+        <p class="font-medium text-slate-900"><%= name %></p>
+        <p class="text-sm font-semibold text-slate-600"><%= quantity %> sold</p>
+      </div>
+    <% end %>
+    <% if @best_sellers.empty? %>
+      <p class="px-4 py-6 text-sm text-slate-500">Belum ada data penjualan.</p>
+    <% end %>
+  </div>
+</section>
