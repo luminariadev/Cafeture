@@ -1,0 +1,13 @@
+.git
+.github
+log/*
+!log/.keep
+tmp/*
+!tmp/.keep
+storage/*
+!storage/.keep
+*.log
+.env*
+!/.env.example
+.DS_Store
+Thumbs.db

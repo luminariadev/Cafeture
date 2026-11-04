@@ -1,129 +1,155 @@
 # Cafeture
 
-Cafeture adalah aplikasi Point of Sale untuk cafe berbasis Ruby on Rails 8. Aplikasi ini menyediakan dashboard operasional, manajemen produk, transaksi kasir, riwayat order, laporan sederhana, dan pengelolaan stok.
+[![CI](https://github.com/luminariadev/Cafeture/actions/workflows/ci.yml/badge.svg)](https://github.com/luminariadev/Cafeture/actions/workflows/ci.yml)
+[![Ruby](https://img.shields.io/badge/Ruby-3.3.6-CC342D?logo=ruby&logoColor=white)](https://www.ruby-lang.org/)
+[![Rails](https://img.shields.io/badge/Rails-8.0.0-D30001?logo=rubyonrails&logoColor=white)](https://rubyonrails.org/)
+[![PostgreSQL](https://img.shields.io/badge/PostgreSQL-16-4169E1?logo=postgresql&logoColor=white)](https://www.postgresql.org/)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 
-## Fitur Utama
+A modern, containerized Point of Sale (POS) and inventory management web application built for cafes and food-and-beverage businesses, powered by Ruby on Rails 8, PostgreSQL, Hotwire (Turbo + Stimulus), and Tailwind CSS.
 
-- Authentication dengan role Admin dan Cashier
-- Dashboard transaksi, pendapatan, jumlah produk, dan stok rendah
-- Manajemen produk dan stok
-- POS checkout dengan perhitungan subtotal dan total otomatis
-- Metode pembayaran cash dan QRIS
-- Riwayat transaksi dengan detail struk
-- Filter transaksi berdasarkan tanggal
-- Laporan sederhana untuk admin
-- Pengurangan stok otomatis setelah checkout
-- Tampilan responsif untuk desktop dan mobile
+---
 
-## Hak Akses
+## Key Features
 
-Admin:
+- **Multi-Role Authentication**: Granular role-based access control (Admin and Cashier) powered by Devise.
+- **Real-Time POS Checkout**: Instant item selection, quantity adjustment, subtotal calculations, and order confirmation.
+- **Stock & Inventory Guard**: Atomic database transactions and pessimistic row locking (`Product.lock`) prevent race conditions and negative inventory during simultaneous checkouts.
+- **Multiple Payment Channels**: Support for both Cash and dynamic QRIS settlements.
+- **Transaction History & Digital Receipts**: Comprehensive ledger with instant receipt preview and date-range filtering.
+- **Admin Analytics Dashboard**: Daily transaction counts, gross revenue, category breakdown, and low-stock alerts.
+- **Responsive Layout**: Designed for tablets, POS touch screens, and desktop displays.
 
-- Mengakses dashboard
-- Menggunakan POS
-- Mengelola produk dan stok
-- Melihat riwayat transaksi
-- Melihat laporan
+---
 
-Cashier:
+## Tech Stack
 
-- Mengakses dashboard
-- Menggunakan POS
-- Melihat daftar produk
-- Melihat riwayat transaksi
+| Layer | Technology |
+|---|---|
+| **Framework** | Ruby on Rails 8.0.0 |
+| **Language** | Ruby 3.3.6 |
+| **Database** | PostgreSQL 16 |
+| **Frontend & Reactivity** | Hotwire (Turbo Drive / Frames + Stimulus), Tailwind CSS |
+| **Asset Pipeline** | Propshaft + Importmap |
+| **Authentication** | Devise |
+| **Containerization** | Docker & Docker Compose |
+| **Static Security Audit** | Brakeman |
 
-## Akun Default
+---
 
-Gunakan akun berikut setelah database di-seed:
-
-```text
-Admin
-Email: admin@cafeture.test
-Password: password
-
-Cashier
-Email: cashier@cafeture.test
-Password: password
-```
-
-## Menjalankan Project Dengan Docker
-
-Cara ini direkomendasikan karena tidak perlu install Ruby dan PostgreSQL secara manual.
-
-### 1. Buka Docker Desktop
-
-Pastikan Docker Desktop sudah running.
-
-### 2. Masuk ke folder project
-
-Jika folder project berada di Documents:
-
-```powershell
-cd "C:\Users\majan\Documents\Cafeture"
-```
-
-### 3. Jalankan container
-
-```powershell
-docker compose up --build
-```
-
-Biarkan terminal ini tetap terbuka selama aplikasi digunakan.
-
-### 4. Isi data awal
-
-Buka terminal baru, masuk ke folder project yang sama, lalu jalankan:
-
-```powershell
-docker compose run --rm web ruby bin/rails db:seed
-```
-
-### 5. Buka aplikasi
-
-Buka browser:
+## Project Structure
 
 ```text
-http://localhost:3000
+Cafeture/
+├── app/
+│   ├── controllers/      # Dashboard, Products, Transactions, and Reports controllers
+│   ├── models/           # Category, Product, Transaction, and User models
+│   ├── services/         # TransactionService (atomic checkout & inventory logic)
+│   ├── views/            # Server-rendered ERB templates styled with Tailwind CSS
+│   └── javascript/       # Stimulus controllers for interactive POS behavior
+├── config/               # Database, routes, authentication, and environment configs
+├── db/                   # Migrations, database schema, and seed datasets
+├── test/                 # Minitest test suite for models and services
+├── docker-compose.yml    # Multi-container orchestration (Rails app + PostgreSQL)
+└── Dockerfile            # Container build specification (Ruby 3.3.6-slim)
 ```
 
-## Menjalankan Project Setelah Setup Pertama
+---
 
-Untuk menjalankan aplikasi lagi di hari berikutnya:
+## Getting Started
 
-```powershell
-cd "C:\Users\majan\Documents\Cafeture"
-docker compose up
+### Prerequisites
+
+- [Docker](https://docs.docker.com/get-docker/) and [Docker Compose](https://docs.docker.com/compose/)
+
+### Option 1: Running with Docker (Recommended)
+
+1. **Clone the repository:**
+   ```bash
+   git clone https://github.com/luminariadev/Cafeture.git
+   cd Cafeture
+   ```
+
+2. **Start the containers:**
+   ```bash
+   docker compose up --build
+   ```
+   *The container initializes PostgreSQL, prepares the database migrations, builds Tailwind assets, and boots the Puma server on port 3000.*
+
+3. **Seed initial demo data (new terminal window):**
+   ```bash
+   docker compose run --rm web ruby bin/rails db:seed
+   ```
+
+4. **Access the application:**
+   Open [http://localhost:3000](http://localhost:3000) in your browser.
+
+---
+
+### Option 2: Running Locally (Native Ruby)
+
+1. **Install dependencies:**
+   ```bash
+   bundle install
+   ```
+
+2. **Configure environment:**
+   Copy the example environment file and adjust your PostgreSQL credentials:
+   ```bash
+   cp .env.example .env
+   ```
+
+3. **Setup database and seed data:**
+   ```bash
+   bin/rails db:prepare
+   bin/rails db:seed
+   ```
+
+4. **Compile Tailwind CSS and start server:**
+   ```bash
+   bin/rails tailwindcss:watch
+   # In another terminal:
+   bin/rails server
+   ```
+
+---
+
+## Default Seed Accounts
+
+After running `db:seed`, log in with the pre-seeded credentials:
+
+| Role | Email | Password | Access Scope |
+|---|---|---|---|
+| **Admin** | `admin@cafeture.test` | `password` | Full system access (Dashboard, Products, POS, Reports, History) |
+| **Cashier** | `cashier@cafeture.test` | `password` | POS checkout, Product directory, Transaction history |
+
+---
+
+## Testing & Quality Assurance
+
+Run the automated test suite and security auditor:
+
+```bash
+# Run unit & service tests
+bin/rails test
+
+# Run Brakeman security vulnerability scanner
+bundle exec brakeman -q
 ```
 
-## Menghentikan Aplikasi
+---
 
-Tekan `Ctrl + C` pada terminal yang menjalankan `docker compose up`.
+## Useful Commands
 
-Jika ingin menghentikan semua container:
+| Task | Command |
+|---|---|
+| Reset Database & Reseed | `docker compose run --rm web ruby bin/rails db:drop db:create db:migrate db:seed` |
+| Rails Console | `docker compose run --rm web ruby bin/rails console` |
+| View Container Logs | `docker compose logs -f web` |
+| Stop Services | `docker compose down` |
 
-```powershell
-docker compose down
-```
+---
 
-## Struktur Teknologi
+## License
 
-- Ruby on Rails 8
-- PostgreSQL
-- Devise
-- Hotwire
-- TailwindCSS
-- Docker
-
-## Struktur Folder Utama
-
-```text
-app/controllers   Controller untuk dashboard, produk, transaksi, dan laporan
-app/models        Model database dan validasi data
-app/services      Business logic checkout transaksi
-app/views         Tampilan halaman aplikasi
-app/javascript    JavaScript untuk interaksi POS
-app/assets        File CSS dan hasil build Tailwind
-config            Konfigurasi Rails, routes, database, dan security
-db                Migration, schema, dan seed data
-public            File publik seperti icon, manifest, dan gambar produk
-```
+This project is licensed under the MIT License - see the [LICENSE](LICENSE) file for details.

@@ -1,9 +1,9 @@
 /.bundle
 /.env*
-!/env.example
+!/.env.example
 /log/*
-/tmp/*
 !/log/.keep
+/tmp/*
 !/tmp/.keep
 /storage/*
 !/storage/.keep
@@ -11,4 +11,6 @@
 /public/assets
 /public/packs
 /coverage
-
+*.log
+.DS_Store
+Thumbs.db
